@@ -48,8 +48,11 @@ export default function DisplayPage() {
         // Langsung lompat ke tamu terbaru yang baru saja mendaftar
         setCurrentIndex(list.length - 1)
       } else {
-        // Jaga agar index tidak out of bounds
-        setCurrentIndex((prev) => (prev >= list.length ? 0 : prev))
+        // Jaga agar index aman berada dalam jangkauan 0 s.d. list.length - 1
+        setCurrentIndex((prev) => {
+          if (list.length === 0) return 0
+          return prev >= list.length ? 0 : prev
+        })
       }
     } catch (err) {
       console.error('Display fetch today guests catch:', err)
@@ -105,10 +108,10 @@ export default function DisplayPage() {
     return () => clearInterval(checker)
   }, [currentWIBDate])
 
-  // REALTIME SUBSCRIPTION: Listener untuk event INSERT pada tabel buku_tamu
+  // REALTIME SUBSCRIPTION: Listener untuk event INSERT & DELETE pada tabel buku_tamu
   useEffect(() => {
     const channel = supabase
-      .channel('welcome-display-slideshow-inserts')
+      .channel('welcome-display-slideshow-changes')
       .on(
         'postgres_changes',
         {
@@ -119,6 +122,18 @@ export default function DisplayPage() {
         () => {
           // Refetch data hari ini dan otomatis fokus ke tamu baru yang baru submit
           fetchTodayGuests(true)
+        }
+      )
+      .on(
+        'postgres_changes',
+        {
+          event: 'DELETE',
+          schema: 'public',
+          table: 'buku_tamu',
+        },
+        () => {
+          // Refetch data hari ini saat ada data tamu yang dihapus oleh Admin
+          fetchTodayGuests(false)
         }
       )
       .subscribe()
@@ -134,7 +149,8 @@ export default function DisplayPage() {
     setLoading(false)
   }
 
-  const currentGuest = todayGuests.length > 0 ? todayGuests[currentIndex] : null
+  const safeIndex = todayGuests.length > 0 ? (currentIndex >= todayGuests.length ? 0 : currentIndex) : 0
+  const currentGuest = todayGuests.length > 0 ? todayGuests[safeIndex] : null
 
   return (
     <div className="h-screen h-[100dvh] bg-[#F6F2EA] flex flex-col justify-between overflow-hidden font-sans relative select-none">
@@ -168,11 +184,11 @@ export default function DisplayPage() {
             </button>
           </div>
         ) : (
-          /* Display Utama Auto-Slideshow Tamu Hari Ini (7s Interval) */
+          /* Display Utama Auto-Slideshow Tamu Hari Ini (7s Interval & Safe Delete Handling) */
           <WelcomeDisplay
             tamuTerbaru={currentGuest}
             totalGuests={todayGuests.length}
-            currentIndex={currentIndex}
+            currentIndex={safeIndex}
           />
         )}
       </main>

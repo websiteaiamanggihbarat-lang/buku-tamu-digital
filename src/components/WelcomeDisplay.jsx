@@ -107,7 +107,7 @@ export default function WelcomeDisplay({ tamuTerbaru, totalGuests = 0, currentIn
     )
   }
 
-  // Render Image Layer untuk foto
+  // Render Image Layer untuk foto (Portrait 3:4 Fit Natural)
   const renderPhotoLayer = (guest, isOutgoing = false) => {
     if (!guest) return null
     const photoUrl = guest.foto_path ? getSelfiePublicUrl(guest.foto_path) : null
@@ -126,10 +126,10 @@ export default function WelcomeDisplay({ tamuTerbaru, totalGuests = 0, currentIn
           <img
             src={photoUrl}
             alt={`Foto ${guest.nama}`}
-            className="w-full h-full object-cover object-[center_35%]"
+            className="w-full h-full object-cover object-center bg-[#FFFDFC]"
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-[#6B625A] space-y-2 bg-[#2F6F4F]/5">
+          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-[#6B625A] space-y-2 bg-[#FFFDFC]">
             <User className="w-24 h-24 stroke-1 text-[#D8CFC2]" />
             <span className="text-xs sm:text-sm font-medium text-[#6B625A]">
               Foto tidak tersedia
@@ -163,11 +163,11 @@ export default function WelcomeDisplay({ tamuTerbaru, totalGuests = 0, currentIn
           </span>
         </h1>
         {/* Garis Emas Aksentual dengan Spacing Legah (100% STATIC) */}
-        <div className="w-16 sm:w-20 h-[2.5px] bg-[#C89B3C] rounded-full mx-auto mt-2.5 mb-6 sm:mb-8" />
+        <div className="w-16 sm:w-20 h-[2.5px] bg-[#C89B3C] rounded-full mx-auto mt-2.5 mb-4 sm:mb-6" />
       </div>
 
-      {/* 2. FOTO TAMU HERO VIEWPORT (ONLY THE PHOTO IMAGES SLIDE HORIZONTALLY; CLOCK BADGE IS A STATIC OVERLAY ON TOP) */}
-      <div className="w-full max-w-[1100px] min-h-[440px] h-[460px] sm:h-[540px] lg:h-[620px] xl:h-[660px] relative rounded-[22px] overflow-hidden border border-[#D8CFC2] bg-[#2F6F4F]/5 shadow-inner mx-auto flex items-center justify-center flex-1">
+      {/* 2. FOTO TAMU HERO VIEWPORT (PROPORTIONAL 3:4 PORTRAIT RATIO - FOTO SLIDE PERLAHAN; CLOCK BADGE IS A STATIC OVERLAY ON TOP) */}
+      <div className="w-full max-w-xs sm:max-w-sm md:max-w-md aspect-[3/4] max-h-[58vh] sm:max-h-[62vh] relative rounded-[22px] overflow-hidden border border-[#D8CFC2] bg-[#FFFDFC] shadow-inner mx-auto flex items-center justify-center flex-1 my-auto">
         {/* Outgoing Image Layer (Sliding Out Left - 1600ms) */}
         {isPhotoTransitioning && outgoingGuest && renderPhotoLayer(outgoingGuest, true)}
 
@@ -175,10 +175,10 @@ export default function WelcomeDisplay({ tamuTerbaru, totalGuests = 0, currentIn
         {activeGuest && renderPhotoLayer(activeGuest, false)}
 
         {/* ENLARGED REALTIME CURRENT CLOCK FLOATING BADGE (STATIC OVERLAY AT Z-30 - DOES NOT SLIDE WITH PHOTO) */}
-        <div className="absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
-          <div className="bg-[#FFFDFC]/92 border border-[#D8CFC2] px-4 py-2 sm:px-6 sm:py-2.5 rounded-2xl shadow-md backdrop-blur-xs flex items-center space-x-2.5">
-            <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-[#2F6F4F] shrink-0" />
-            <span className="text-base sm:text-xl lg:text-2xl font-bold text-[#2F6F4F] tabular-nums tracking-wide">
+        <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
+          <div className="bg-[#FFFDFC]/92 border border-[#D8CFC2] px-4 py-1.5 sm:px-6 sm:py-2 rounded-2xl shadow-md backdrop-blur-xs flex items-center space-x-2">
+            <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-[#2F6F4F] shrink-0" />
+            <span className="text-sm sm:text-lg lg:text-xl font-bold text-[#2F6F4F] tabular-nums tracking-wide">
               {timeStringWIB} WIB
             </span>
           </div>
@@ -186,7 +186,7 @@ export default function WelcomeDisplay({ tamuTerbaru, totalGuests = 0, currentIn
       </div>
 
       {/* 3. CARD FOOTER: TERIMA KASIH TELAH BERKUNJUNG (BOTTOM CENTER INSIDE CARD - 100% STATIC) */}
-      <div className="w-full flex-none pt-4 mt-4 border-t border-[#D8CFC2]/70 text-center relative z-30">
+      <div className="w-full flex-none pt-3 mt-3 border-t border-[#D8CFC2]/70 text-center relative z-30">
         <p className="text-sm sm:text-base font-semibold text-[#6B625A] tracking-wide">
           Terima kasih telah berkunjung
         </p>

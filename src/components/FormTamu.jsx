@@ -699,10 +699,10 @@ export default function FormTamu() {
             </button>
           )}
 
-          {/* STATE 2: Kamera Terbuka (Live Preview Realtime dengan Framing Corners Emas #C89B3C & Status Live Hijau #347A57) */}
+          {/* STATE 2: Kamera Terbuka (Live Preview Realtime PORTRAIT 3:4 dengan Framing Corners Emas #C89B3C & Status Live Hijau #347A57) */}
           {cameraOpen && (
             <div className="space-y-3 animate-cameraEnter pt-1">
-              {/* Wrapper area preview kamera yang dapat diklik/diketuk */}
+              {/* Wrapper area preview kamera portrait 3:4 yang dapat diklik/diketuk */}
               <div
                 onClick={handleCameraAreaClick}
                 role="button"
@@ -714,7 +714,7 @@ export default function FormTamu() {
                     handleCameraAreaClick()
                   }
                 }}
-                className="relative w-full max-w-md mx-auto aspect-[4/3] rounded-2xl overflow-hidden bg-slate-950 border-2 border-[#2F6F4F] shadow-md flex items-center justify-center cursor-pointer select-none group"
+                className="relative w-full max-w-xs sm:max-w-sm mx-auto aspect-[3/4] rounded-2xl overflow-hidden bg-slate-950 border-2 border-[#2F6F4F] shadow-md flex items-center justify-center cursor-pointer select-none group"
               >
                 {/* Framing Corner Brackets Accent Emas #C89B3C (┌ ┐ └ ┘) */}
                 <div aria-hidden="true" className="absolute inset-3 border border-white/20 rounded-xl pointer-events-none z-10">
@@ -741,7 +741,7 @@ export default function FormTamu() {
                   playsInline
                   muted
                   aria-label="Preview kamera selfie"
-                  className="w-full h-full object-cover -scale-x-100"
+                  className="w-full h-full object-cover object-center -scale-x-100"
                 />
 
                 {/* Overlay petunjuk visual gradient bottom */}
@@ -757,7 +757,7 @@ export default function FormTamu() {
                 Tekan <kbd className="px-2 py-0.5 bg-[#F6F2EA] border border-[#D8CFC2] text-[#8A5A3C] rounded font-mono text-xs font-bold shadow-2xs">SPACE</kbd> atau ketuk kamera untuk mengambil foto.
               </p>
 
-              <div className="grid grid-cols-2 gap-3 max-w-md mx-auto">
+              <div className="grid grid-cols-2 gap-3 max-w-sm mx-auto">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -786,14 +786,14 @@ export default function FormTamu() {
             </div>
           )}
 
-          {/* STATE 3: Foto Berhasil Di-capture (Preview Result Zoom-In Smooth) */}
+          {/* STATE 3: Foto Berhasil Di-capture (Preview Result Portrait 3:4) */}
           {fileSelfie && previewUrl && !cameraOpen && (
             <div className="space-y-3 text-center animate-previewEnter pt-1">
-              <div className="relative w-full max-w-xs aspect-square mx-auto rounded-2xl overflow-hidden border border-[#D8CFC2] shadow-xs">
+              <div className="relative w-full max-w-xs sm:max-w-sm aspect-[3/4] mx-auto rounded-2xl overflow-hidden border border-[#D8CFC2] shadow-xs">
                 <img
                   src={previewUrl}
                   alt="Hasil foto selfie"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
 

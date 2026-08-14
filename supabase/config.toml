@@ -1,0 +1,5 @@
+# Supabase Functions Configuration
+project_id = "buku-tamu-app"
+
+[functions.cleanup-old-selfies]
+verify_jwt = false
